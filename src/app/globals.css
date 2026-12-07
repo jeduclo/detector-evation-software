@@ -1,0 +1,80 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: ui-sans-serif, system-ui, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --font-serif: Georgia, "Iowan Old Style", "Times New Roman", serif;
+  --font-mono: ui-monospace, "Cascadia Code", Consolas, monospace;
+  --color-ink: #191919;
+  --color-ink-2: #555555;
+  --color-ink-3: #8a8a8a;
+  --color-paper: #faf9f6;
+  --color-card: #ffffff;
+  --color-line: #e6e3dc;
+  --color-accent: #1b64be;
+  --color-accent-soft: #e8f0fb;
+  --color-before: #257de0;
+  --color-after: #f47230;
+  --color-third: #00b894;
+  --color-good: #0a7d1c;
+  --color-good-soft: #e7f5e9;
+  --color-warn: #a86a00;
+  --color-warn-soft: #fff4dc;
+  --color-bad: #c42f30;
+  --color-bad-soft: #fdeaea;
+}
+
+html {
+  color-scheme: light;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+@layer components {
+  .card {
+    @apply rounded-xl border border-line bg-card p-5 shadow-[0_1px_2px_rgba(0,0,0,0.04)];
+  }
+  .card-title {
+    @apply text-sm font-semibold uppercase tracking-wide text-ink-2;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-lg px-4 py-2 text-sm font-medium transition disabled:cursor-not-allowed disabled:opacity-50;
+  }
+  .btn-primary {
+    @apply bg-accent text-white hover:bg-[#164f97];
+  }
+  .btn-ghost {
+    @apply border border-line bg-white text-ink hover:bg-paper;
+  }
+  .input {
+    @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-sm outline-none focus:border-accent focus:ring-2 focus:ring-accent-soft;
+  }
+  .label {
+    @apply text-xs font-medium text-ink-2;
+  }
+  .prose-lab p {
+    @apply mb-3 leading-relaxed;
+  }
+  .prose-lab h2 {
+    @apply mt-8 mb-3 font-serif text-2xl;
+  }
+  .prose-lab h3 {
+    @apply mt-6 mb-2 text-lg font-semibold;
+  }
+  .prose-lab ul {
+    @apply mb-3 list-disc space-y-1 pl-6;
+  }
+  .prose-lab ol {
+    @apply mb-3 list-decimal space-y-1 pl-6;
+  }
+  .prose-lab code {
+    @apply rounded bg-paper px-1 py-0.5 font-mono text-[0.85em];
+  }
+}
+
+input[type="range"] {
+  accent-color: var(--color-accent);
+}
