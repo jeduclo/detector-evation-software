@@ -54,7 +54,7 @@ export function detect(m: Metrics): DetectorResult {
   add("emDash", Math.log1p(s.emDashPer100), "Em-dashes", `${s.emDashPer100.toFixed(2)} per 100 words`,
     "Current chat models use em-dashes heavily. Weight set by hand: many human writers use them too.");
   add("specificity", Math.log1p(s.specificityPer100), "Concrete specifics", `${s.specificityPer100.toFixed(1)} digits/brackets per 100 words`,
-    "Numbers, dates, citations and asides in brackets. Generic text without them reads as machine-like.");
+    "Numbers, dates, citations and asides in brackets. Generic text without them reads as machine-like. Statistical reporting (p-values, CIs, percentages, effect sizes) is not counted, since every author in that genre writes it.");
   add("stockOpeners", s.stockOpenerShare, "Formulaic sentence openers", `${pct(s.stockOpenerShare)} of sentences`,
     "Sentences starting with This/It/The/In/However/Additionally…");
   add("hedges", s.hedgesPer100, "Hedging", `${s.hedgesPer100.toFixed(1)} per 100 words`,

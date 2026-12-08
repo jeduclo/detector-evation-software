@@ -28,7 +28,7 @@ export interface StyleFeatures {
   shortSentenceShare: number; // share of sentences of 6 words or fewer
   triadsPerSentence: number; // "X, Y, and Z" lists
   emDashPer100: number;
-  specificityPer100: number; // digits and parentheses: numbers, dates, citations
+  specificityPer100: number; // digits and parentheses (numbers, dates, citations), statistical reporting excluded
   stockOpenerShare: number; // sentences starting with This/It/The/In/However...
   hedgesPer100: number;
   contractionsPer100: number;
@@ -40,6 +40,27 @@ export function paragraphs(text: string): string[] {
   const blocks = text.split(/\n\s*\n/).filter((p) => p.trim());
   // Text pasted from Word or a PDF often uses single line breaks between paragraphs.
   return blocks.length > 1 ? blocks : text.split(/\n/).filter((p) => p.trim());
+}
+
+const STAT_REPORT = [
+  /\(\s*(?:95|90|99)\s*%\s*(?:CI|confidence interval|CrI)[^)]*\)/gi,
+  /\b(?:95|90|99)\s*%\s*(?:CI|confidence interval|CrI)[,:]?\s*-?\d+(?:\.\d+)?\s*(?:–|-|to|,)\s*-?\d+(?:\.\d+)?/gi,
+  /\b[pP]\s*[<=>≤≥]\s*0?\.\d+/g,
+  /\b(?:a?OR|a?HR|a?RR|IRR|RD|MD|SMD|SD|SE|IQR|ICC|AUC|R2|df|t|z|F|n|N|k|β|beta|χ2|r)\s*(?:\(\d+\))?\s*[=:]\s*-?\d+(?:[.,]\d+)*/g,
+  /-?\d+(?:\.\d+)?\s*%/g,
+  /-?\d+\.\d+\s*(?:–|-|to)\s*-?\d+\.\d+/g,
+];
+// Statistical reporting (CIs, p-values, effect sizes, percentages) is a genre convention that
+// humans and models both follow, so it is not counted as concrete detail.
+export function stripStats(text: string): string {
+  const t = STAT_REPORT.reduce((acc, re) => acc.replace(re, " "), text);
+  // brackets left holding only numbers or a bare effect label, e.g. "(  vs  )", "(aOR 2.41,  )"
+  return t.replace(/\((?:\s*(?:a?OR|a?HR|RR|IRR|vs\.?|adjusted odds ratio|hazard ratio)?[\s\d.,;–-]*)\)/gi, " ");
+}
+
+function specificity(text: string, n: number): number {
+  const t = stripStats(text);
+  return (((t.match(/\d/g) ?? []).length + (t.match(/\(/g) ?? []).length) / n) * 100;
 }
 
 export function styleFeatures(text: string): StyleFeatures {
@@ -58,7 +79,7 @@ export function styleFeatures(text: string): StyleFeatures {
     triadsPerSentence: (text.match(/\b\w+, (?:\w+ ){0,3}\w+,? and \w+/g) ?? []).length / ns,
     // em-dashes, and spaced en-dashes or double hyphens used the same way (not "1914–1918")
     emDashPer100: ((text.match(/—| – | -- /g) ?? []).length / n) * 100,
-    specificityPer100: (((text.match(/\d/g) ?? []).length + (text.match(/\(/g) ?? []).length) / n) * 100,
+    specificityPer100: specificity(text, n),
     stockOpenerShare: sentences.filter((s) => STOCK_OPENERS.has(words(s)[0] ?? "")).length / ns,
     hedgesPer100: (tokens.filter((w) => HEDGES.has(w)).length / n) * 100,
     contractionsPer100: (((text.match(/\b\w+['’](?:t|s|re|ve|ll|d|m)\b/gi) ?? []).length) / n) * 100,

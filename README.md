@@ -25,9 +25,6 @@ a GitHub repository. **Windows setup and deployment: see
 The whole app is JavaScript/TypeScript: there is no Python anywhere, and
 nothing to install beyond Node.js.
 
-Python ML (PyTorch, transformers) can't run inside Vercel serverless functions,
-so the lab runs in three tiers:
-
 1. **Always on, zero setup:** burstiness, lexical tells, readability, lexical
    diversity, word rarity, the rule-based scrubber and a seeded perturbation
    engine, all in TypeScript in the browser.
@@ -37,15 +34,8 @@ so the lab runs in three tiers:
 3. **Optional LLM rewrite:** a serverless route calls the Claude API when
    `ANTHROPIC_API_KEY` is set. Protect it with `LAB_ACCESS_CODE`.
 
-## Run locally
 
-```powershell
-npm install
-copy .env.example .env.local   # optional: add your API key
-npm run dev
-```
 
-Open http://localhost:3000.
 
 ## Detector accuracy
 

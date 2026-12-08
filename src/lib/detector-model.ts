@@ -7,15 +7,15 @@
 // Held-out results are in docs/DETECTOR-EVALUATION.md.
 
 export const MODEL_FEATURES = {
-  burstCV: { mean: 0.393, sd: 0.217, weight: -1.141 },
-  midLength: { mean: 0.718, sd: 0.195, weight: 1.641 },
-  aiVocab: { mean: 0.45, sd: 0.431, weight: 1.046 },
-  tells: { mean: 0.211, sd: 0.281, weight: 0.144 },
-  triads: { mean: 0.119, sd: 0.119, weight: 0.891 },
+  burstCV: { mean: 0.393, sd: 0.217, weight: -1.149 },
+  midLength: { mean: 0.718, sd: 0.195, weight: 1.607 },
+  aiVocab: { mean: 0.45, sd: 0.431, weight: 1.022 },
+  tells: { mean: 0.211, sd: 0.281, weight: 0.179 },
+  triads: { mean: 0.119, sd: 0.119, weight: 0.896 },
   emDash: { mean: 0.031, sd: 0.152, weight: 0.6 },
-  specificity: { mean: 1.427, sd: 1.086, weight: -1.307 },
-  stockOpeners: { mean: 0.401, sd: 0.207, weight: 0.315 },
-  hedges: { mean: 0.679, sd: 0.807, weight: 0.516 },
+  specificity: { mean: 1.387, sd: 1.061, weight: -1.221 },
+  stockOpeners: { mean: 0.401, sd: 0.207, weight: 0.278 },
+  hedges: { mean: 0.679, sd: 0.807, weight: 0.526 },
 } as const;
 
-export const MODEL_BIAS = -0.149;
+export const MODEL_BIAS = -0.142;

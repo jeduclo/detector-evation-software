@@ -18,6 +18,7 @@ import { paragraphs } from "@/lib/style";
 type Method = "none" | "perturb" | "llm";
 
 interface RunResult {
+  input: string;
   output: string;
   before: Analysis;
   after: Analysis;
@@ -35,6 +36,7 @@ const PERSONAS = [
   { v: "journalist", l: "Feature journalist" },
   { v: "blogger", l: "Casual blogger" },
   { v: "scientist", l: "Working scientist" },
+  { v: "biostatistician", l: "Biostatistician" },
 ];
 
 export function Lab() {
@@ -116,6 +118,7 @@ export function Lab() {
       }
       const [before, after, sim] = await Promise.all([lab.analyze(text), lab.analyze(out), lab.similarity(text, out)]);
       setRun({
+        input: text,
         output: out,
         before,
         after,
@@ -369,7 +372,7 @@ export function Lab() {
               tone="neutral"
             />
           </div>
-          <TradeoffNote run={run} />
+          <TradeoffNote run={run} knownAI={SAMPLES.some((s) => s.kind === "ai-style" && s.text === run.input)} />
 
           <div className="grid items-start gap-6 lg:grid-cols-2">
             <Verdict title="Detector · before" result={run.before.result} />
@@ -443,7 +446,7 @@ function Tile({ label, value, sub, tone }: { label: string; value: string; sub: 
   );
 }
 
-function TradeoffNote({ run }: { run: RunResult }) {
+function TradeoffNote({ run, knownAI }: { run: RunResult; knownAI?: boolean }) {
   const evaded = run.before.result.flagged && !run.after.result.flagged;
   const lowSim = run.sim.value < 0.75;
   let msg: string;
@@ -451,6 +454,7 @@ function TradeoffNote({ run }: { run: RunResult }) {
   else if (evaded) msg = "The detector was beaten while most of the meaning survived. Discuss: what does that say about using this detector for decisions about students?";
   else if (run.after.result.flagged && lowSim) msg = "Worst of both: meaning was damaged and the text is still flagged.";
   else if (run.after.result.flagged) msg = "Still flagged. Try more aggressive settings, or the LLM rewrite, and watch the meaning score.";
+  else if (knownAI) msg = "This sample is AI-written, yet the detector never flagged it: a miss before any rewriting. Formulaic genres such as methods and results sections are the detector's blind spot.";
   else msg = "The input was not flagged to begin with. Try one of the AI-style samples, or see the False positives page.";
   return <p className="rounded-lg border border-line bg-card px-4 py-3 text-sm text-ink-2">{msg}</p>;
 }

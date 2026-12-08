@@ -48,6 +48,43 @@ Reddit 85% / 5%, Wikipedia 78% / 3%.
    one-click "Turn on" button on every verdict, and an LLM judge (via the API
    key) gives its own probability with quoted evidence.
 
+## Biostatistics (version 2.1)
+
+Asked: does it work on biostatistics? Tested on three sets, none used for
+training:
+
+| Biostatistics test set | Result |
+|---|---|
+| Current-model AI texts (methods, results, discussion, SAP excerpt, lecture notes, explainers, abstract, student summary; n=10) | **7 of 10 flagged** |
+| Real human statistics prose: R package vignettes written before 2022 (`survival` by T. Therneau, `pwr`; 55 passages of 220+ words) | **2 of 55 wrongly flagged (4%)** |
+| Short arXiv abstracts from statistics-related categories, human vs ChatGPT (22 pairs; many are physics) | 95% of AI flagged, but **36% of human abstracts wrongly flagged** |
+
+What this means for a biostatistics course:
+
+- **Explanatory and teaching prose works well**: lecture notes, explainers and
+  discussion paragraphs written by AI were all caught.
+- **Methods and results sections are the blind spot.** The 3 misses were an
+  RCT statistical-methods section (0%), a cohort results paragraph (39%) and a
+  student chapter summary (17%). These genres are formulaic for humans too, so
+  style statistics have little to go on. Treat a low score on a methods or
+  results section as "no evidence either way", not as "human".
+- **Short formal abstracts are risky**: a third of real human abstracts were
+  flagged. Do not use the score on a single abstract.
+- Real lecture-quality human prose (the vignettes) was rarely flagged.
+
+One change was made for this domain: numbers that are statistical reporting
+(p-values, confidence intervals, percentages, effect sizes such as "HR 1.38")
+no longer count as "concrete specifics", because both humans and models must
+write them. Before this, a results paragraph full of CIs looked strongly
+human. Validated on separate dev texts (MatchIt and lme4 vignettes and 4 AI
+texts) and then checked once on the test sets above. Effect: modest (the cohort
+results paragraph went from 16% to 39%; general benchmark unchanged at 84%
+caught / 6% false positives). The detector was not tuned further on these
+texts, to avoid overfitting a handful of examples.
+
+Sample texts for this domain (three AI-written, two simulated human-style) are
+in the lab's sample menu, and the rewriter has a "Biostatistician" persona.
+
 ## Known limits (good seminar material)
 
 - 4 of the 13 current-model texts still pass: a cover letter, an email, a

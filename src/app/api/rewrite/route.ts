@@ -13,6 +13,8 @@ const PERSONAS: Record<string, string> = {
   journalist: "Write as a feature journalist: concrete, punchy, with short sentences used for emphasis.",
   blogger: "Write as a casual blogger talking to readers: relaxed, conversational, contractions, the odd rhetorical question.",
   scientist: "Write as a working scientist explaining to colleagues: precise, a little dry, with the occasional aside.",
+  biostatistician:
+    "Write as a practising biostatistician: plain and exact about design, estimands, models and uncertainty, reports estimates with confidence intervals rather than bare p-values, names assumptions and limitations without hype, and never invents numbers that are not in the original.",
 };
 
 const INTENSITY: Record<number, string> = {
